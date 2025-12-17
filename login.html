@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Шапка -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Логотип -->
+                <div class="flex items-center">
+                    <h1 class="text-xl md:text-2xl font-bold text-blue-600">Sorry,mom studio</h1>
+                </div>
+
+                <!-- Бургер меню для мобильных -->
+                <div class="md:hidden">
+                    <button id="menuBtn" class="text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Навигация для десктопа -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Главная</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition">О нас</a>
+                    <a href="catalog.html" class="text-gray-700 hover:text-blue-600 transition">Каталог</a>
+                    <a href="location.html" class="text-gray-700 hover:text-blue-600 transition">Где нас найти?</a>
+                </nav>
+
+                <!-- Кнопки авторизации для десктопа -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="login.html" class="text-gray-700 hover:text-blue-600 transition">Вход</a>
+                    <a href="register.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Регистрация</a>
+                </div>
+            </div>
+
+            <!-- Мобильное меню -->
+            <div id="mobileMenu" class="hidden md:hidden py-4 border-t">
+                <nav class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition py-2">Главная</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition py-2">О нас</a>
+                    <a href="catalog.html" class="text-gray-700 hover:text-blue-600 transition py-2">Каталог</a>
+                    <a href="location.html" class="text-gray-700 hover:text-blue-600 transition py-2">Где нас найти?</a>
+                    <div class="flex space-x-4 pt-4">
+                        <a href="login.html" class="flex-1 text-gray-700 border border-gray-300 py-2 text-center rounded-lg hover:border-blue-600 transition">Вход</a>
+                        <a href="register.html" class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition text-center">Регистрация</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Основной контент -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-md mx-auto bg-white rounded-lg shadow-md overflow-hidden">
+            <!-- Заголовок формы -->
+            <div class="gradient-bg text-white py-4 px-6">
+                <h1 class="text-2xl font-bold">Вход в аккаунт</h1>
+                <p class="text-blue-100">Войдите, чтобы получить доступ к персональным скидкам</p>
+            </div>
+            
+            <!-- Форма входа -->
+            <form id="loginForm" class="p-6">
+                <div class="form-group">
+                    <label for="login" class="block text-gray-700 text-sm font-medium mb-1">Логин *</label>
+                    <input type="text" id="login" name="login" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <div id="loginError" class="error-message"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="block text-gray-700 text-sm font-medium mb-1">Пароль *</label>
+                    <input type="password" id="password" name="password" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <div id="passwordError" class="error-message"></div>
+                </div>
+                
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="remember" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                        <label for="remember" class="ml-2 block text-sm text-gray-700">Запомнить меня</label>
+                    </div>
+                    <a href="#" class="text-sm text-blue-600 hover:text-blue-800">Забыли пароль?</a>
+                </div>
+                
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                    Войти
+                </button>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">Еще нет аккаунта? <a href="register.html" class="text-blue-600 hover:text-blue-800 font-medium">Зарегистрируйтесь</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0 text-center md:text-left">
+                    <h2 class="text-xl md:text-2xl font-bold">Sorry,mom studio</h2>
+                </div>
+                <div class="flex flex-wrap justify-center space-x-4 md:space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition text-sm md:text-base">Политика конфиденциальности</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition text-sm md:text-base">Условия использования</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; Sorry,mom studio. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Валидация формы входа
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const login = document.getElementById('login').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            let isValid = true;
+            
+            // Сброс предыдущих ошибок
+            document.getElementById('loginError').style.display = 'none';
+            document.getElementById('login').classList.remove('input-error');
+            document.getElementById('passwordError').style.display = 'none';
+            document.getElementById('password').classList.remove('input-error');
+            
+            // Валидация логина
+            if (!login) {
+                document.getElementById('loginError').textContent = 'Поле логин обязательно для заполнения';
+                document.getElementById('loginError').style.display = 'block';
+                document.getElementById('login').classList.add('input-error');
+                isValid = false;
+            } else if (!/^[a-zA-Z0-9-]+$/.test(login)) {
+                document.getElementById('loginError').textContent = 'Логин может содержать только латиницу, цифры и тире';
+                document.getElementById('loginError').style.display = 'block';
+                document.getElementById('login').classList.add('input-error');
+                isValid = false;
+            }
+            
+            // Валидация пароля
+            if (!password) {
+                document.getElementById('passwordError').textContent = 'Поле пароль обязательно для заполнения';
+                document.getElementById('passwordError').style.display = 'block';
+                document.getElementById('password').classList.add('input-error');
+                isValid = false;
+            } else if (password.length < 6) {
+                document.getElementById('passwordError').textContent = 'Пароль должен содержать не менее 6 символов';
+                document.getElementById('passwordError').style.display = 'block';
+                document.getElementById('password').classList.add('input-error');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // В реальном приложении здесь был бы код отправки данных на сервер
+                alert('Вход выполнен успешно!');
+                // Перенаправление на главную страницу
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

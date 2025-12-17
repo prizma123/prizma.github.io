@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>фотостудия</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Шапка -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Логотип -->
+                <div class="flex items-center">
+                    <h1 class="text-xl md:text-2xl font-bold text-blue-600">Sorry,mom studio</h1>
+                </div>
+
+                <!-- Бургер меню для мобильных -->
+                <div class="md:hidden">
+                    <button id="menuBtn" class="text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Навигация для десктопа -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition">О нас</a>
+                    <a href="catalog.html" class="text-gray-700 hover:text-blue-600 transition">Каталог</a>
+                    <a href="location.html" class="text-gray-700 hover:text-blue-600 transition">Где нас найти?</a>
+                </nav>
+
+                <!-- Кнопки авторизации для десктопа -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="login.html" class="text-gray-700 hover:text-blue-600 transition">Вход</a>
+                    <a href="register.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Регистрация</a>
+                </div>
+            </div>
+
+            <!-- Мобильное меню -->
+            <div id="mobileMenu" class="hidden md:hidden py-4 border-t">
+                <nav class="flex flex-col space-y-4">
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition py-2">О нас</a>
+                    <a href="catalog.html" class="text-gray-700 hover:text-blue-600 transition py-2">Каталог</a>
+                    <a href="location.html" class="text-gray-700 hover:text-blue-600 transition py-2">Где нас найти?</a>
+                    <div class="flex space-x-4 pt-4">
+                        <a href="login.html" class="flex-1 text-gray-700 border border-gray-300 py-2 text-center rounded-lg hover:border-blue-600 transition">Вход</a>
+                        <a href="register.html" class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition text-center">Регистрация</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой секция -->
+    <section class="bg-blue-600 text-white">
+        <div class="container mx-auto px-4 py-16 md:py-20">
+            <div class="max-w-2xl">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">Sorry,mom studio-территория свободы для творчества,где любая идея станет реальностью. </h2>
+                <p class="text-lg md:text-xl mb-8">У нас большой выбор залов с разной атмосферой,все нужное для крутых кадров и команда,которая всегда подскажет и поддержит.</p>
+                <a href="catalog.html" class="inline-block bg-white text-blue-600 px-6 py-3 md:px-8 md:py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                    Забронировать зал
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- О нас -->
+    <section id="about" class="py-12 md:py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 md:mb-12">О студии Sorry,mom</h2>
+            <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center">
+                <div class="w-full md:w-1/2">
+                    <img src="img/главняа картинка.jpg"
+                         alt="фото-зал" class="rounded-lg shadow-md w-full h-64 md:h-80 object-cover">
+                </div>
+                <div class="w-full md:w-1/2">
+                    <p class="text-base md:text-lg text-gray-700 mb-4 md:mb-6">
+                        Добро пожаловать в Sorry,mom – идеальное место для воплощения самых смелых фотопроектов.
+                    </p>
+                    <p class="text-base md:text-lg text-gray-700 mb-6 md:mb-6">
+                        Наша просторная студия оснащена современным профессиональным оборудованием, разнообразными фоновыми системами и импульсным светом,
+                         позволяющим создавать идеальные условия для любого вида съемки:
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                            Портреты
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                            Фэшн-сьемки
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                            Предметня фотография и каталоги
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="catalog" class="py-12 md:py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 md:mb-12">Фото-залы</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Карточка товара 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition flex flex-col">
+                    <div class="flex items-center justify-center p-4 bg-gray-50">
+                        <img src="img/ИНТРЬЕРНЫЙ.jpg" alt="интерьерный зал" class="product-image">
+                    </div>
+                    <div class="p-4 md:p-6 flex-grow flex flex-col">
+                        <h3 class="text-lg md:text-xl font-semibold mb-2">Интерьерный зал</h3>
+                        <p class="text-gray-600 mb-4 text-sm md:text-base">Универсальное пространство для сьемок любого формата.Элегантные люстры и разнообразные 
+                            фотозоны создают атмосферу роскоши и стиля.</p>
+                        <div class="mt-auto flex flex-col md:flex-row md:justify-between md:items-center gap-2">
+                            <span class="text-xl md:text-2xl font-bold text-blue-600">1900р/ч</span>
+                            <a href="catalog.html" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition text-center">
+                                Подробнее
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка товара 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition flex flex-col">
+                    <div class="flex items-center justify-center p-4 bg-gray-50">
+                        <img src="img/ЦИКЛОРАМА.jpg" alt="зал циклорама" class="product-image">
+                    </div>
+                    <div class="p-4 md:p-6 flex-grow flex flex-col">
+                        <h3 class="text-lg md:text-xl font-semibold mb-2">Циклорама</h3>
+                        <p class="text-gray-600 mb-4 text-sm md:text-base">Плавный переход стены в пол дает ощущение бесконечного белого фона,а
+                             оборудование помогает воплотить любую задумку. </p>
+                        <div class="mt-auto flex flex-col md:flex-row md:justify-between md:items-center gap-2">
+                            <span class="text-xl md:text-2xl font-bold text-blue-600">1600/ч</span>
+                            <a href="catalog.html" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition text-center">
+                                Подробнее
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка товара 3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition flex flex-col">
+                    <div class="flex items-center justify-center p-4 bg-gray-50">
+                        <img src="img/ЧЕРНЫЙ ЗАЛ.jpg" 
+                             alt="черный зал" class="product-image">
+                    </div>
+                    <div class="p-4 md:p-6 flex-grow flex flex-col">
+                        <h3 class="text-lg md:text-xl font-semibold mb-2">Черный зал</h3>
+                        <p class="text-gray-600 mb-4 text-sm md:text-base">Дизайнерская мебель и изысканная итальянская лепнина
+                            создают атмосферу элегантности,а глубокий черный фон подчеркивает каждую деталь.
+                        </p>
+                        <div class="mt-auto flex flex-col md:flex-row md:justify-between md:items-center gap-2">
+                            <span class="text-xl md:text-2xl font-bold text-blue-600">1500р/ч</span>
+                            <a href="catalog.html" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition text-center">
+                                Подробнее
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-8 md:mt-12">
+                <a href="catalog.html" class="inline-block bg-blue-600 text-white px-6 py-3 md:px-8 md:py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                    Весь каталог
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0 text-center md:text-left">
+                    <h2 class="text-xl md:text-2xl font-bold">Sorry,mom studio</h2>
+                    <p class="text-gray-400 text-sm md:text-base"></p>
+                </div>
+                <div class="flex flex-wrap justify-center space-x-4 md:space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition text-sm md:text-base">Политика конфиденциальности</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition text-sm md:text-base">Условия использования</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2025 Sorry,mom studio. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

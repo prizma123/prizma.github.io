@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Шапка -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Логотип -->
+                <div class="flex items-center">
+                    <h1 class="text-xl md:text-2xl font-bold text-blue-600">Sorry,mom studio</h1>
+                </div>
+
+                <!-- Бургер меню для мобильных -->
+                <div class="md:hidden">
+                    <button id="menuBtn" class="text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Навигация для десктопа -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Главная</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition">О нас</a>
+                    <a href="catalog.html" class="text-gray-700 hover:text-blue-600 transition">Каталог</a>
+                    <a href="location.html" class="text-gray-700 hover:text-blue-600 transition">Где нас найти?</a>
+                </nav>
+
+                <!-- Кнопки авторизации для десктопа -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="login.html" class="text-gray-700 hover:text-blue-600 transition">Вход</a>
+                    <a href="register.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Регистрация</a>
+                </div>
+            </div>
+
+            <!-- Мобильное меню -->
+            <div id="mobileMenu" class="hidden md:hidden py-4 border-t">
+                <nav class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition py-2">Главная</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition py-2">О нас</a>
+                    <a href="catalog.html" class="text-gray-700 hover:text-blue-600 transition py-2">Каталог</a>
+                    <a href="location.html" class="text-gray-700 hover:text-blue-600 transition py-2">Где нас найти?</a>
+                    <div class="flex space-x-4 pt-4">
+                        <a href="login.html" class="flex-1 text-gray-700 border border-gray-300 py-2 text-center rounded-lg hover:border-blue-600 transition">Вход</a>
+                        <a href="register.html" class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition text-center">Регистрация</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Хлебные крошки -->
+    <div class="container mx-auto px-4 py-4">
+        <nav class="flex" aria-label="Breadcrumb">
+            <ol class="flex items-center space-x-2 text-sm">
+                <li><a href="index.html" class="text-gray-500 hover:text-blue-600">Главная</a></li>
+                <li class="flex items-center">
+                    <span class="text-gray-400 mx-2">/</span>
+                    <span class="text-gray-700">Каталог</span>
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Заголовок страницы -->
+    <section class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">Бронирование фото-залов</h1>
+            <p class="text-xl max-w-2xl mx-auto">Выбирайте идеальный фон для вашего мероприятия или фотосессии среди наших уникальных пространств.</p>
+        </div>
+    </section>
+
+    <!-- Основной контент -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Боковая панель с фильтрами -->
+            <div class="w-full md:w-1/4">
+                <div class="bg-white rounded-lg shadow-md p-6 sticky top-24 filter-section">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-semibold">Фильтры</h2>
+                        <button id="clearFilters" class="text-blue-600 text-sm hover:text-blue-800">Сбросить все</button>
+                    </div>
+
+                    <!-- Фильтр по категориям -->
+                    <div class="mb-6">
+                        <h3 class="font-semibold mb-3">Фото-залы</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-blue-600 mr-2 category-filter" value="copier">
+                                <span>Интерьерный зал</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-blue-600 mr-2 category-filter" value="mfu">
+                                <span>Циклорама</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-blue-600 mr-2 category-filter" value="printer">
+                                <span>Черный зал</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-blue-600 mr-2 category-filter" value="scanner">
+                                <span>Мини зал</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Фильтр по цене -->
+                    <div class="mb-6">
+                        <h3 class="font-semibold mb-3">Цена, руб.</h3>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <input type="number" id="minPrice" placeholder="0" class="w-20 border rounded px-2 py-1 text-sm">
+                            <span>-</span>
+                            <input type="number" id="maxPrice" placeholder="100000" class="w-20 border rounded px-2 py-1 text-sm">
+                        </div>
+                        <div class="relative pt-1">
+                            <input type="range" min="0" max="100000" value="50000" class="w-full h-2 bg-blue-100 rounded appearance-none cursor-pointer" id="priceRange">
+                        </div>
+                    </div>
+
+                    <!-- Фильтр по бренду -->
+                    <div class="mb-6">
+                        <h3 class="font-semibold mb-3">Дополнительно</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-blue-600 mr-2 brand-filter" value="canon">
+                                <span>Фото-оборудование</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-blue-600 mr-2 brand-filter" value="xerox">
+                                <span>Обработка фото</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-blue-600 mr-2 brand-filter" value="ricoh">
+                                <span>Световое оборудование</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-blue-600 mr-2 brand-filter" value="kyocera">
+                                <span>Макияж</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-blue-600 mr-2 brand-filter" value="hp">
+                                <span>Подбор образа</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Фильтр по цветности -->
+                    <div class="mb-6">
+                        <h3 class="font-semibold mb-3">Фотограф</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-blue-600 mr-2 color-filter" value="color">
+                                <span>С фотографом</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded text-blue-600 mr-2 color-filter" value="mono">
+                                <span>Без фотографа</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="applyFilters" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                        Применить фильтры
+                    </button>
+                </div>
+            </div>
+
+            <!-- Основная область с товарами -->
+            <div class="w-full md:w-3/4">
+                <!-- Панель управления -->
+                <div class="bg-white rounded-lg shadow-md p-4 mb-6 flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-4 md:mb-0">
+                        <p class="text-gray-600">Найдено <span id="productsCount">12</span> товаров</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center">
+                            <span class="mr-2 text-gray-600">Сортировка:</span>
+                            <select id="sortSelect" class="border rounded px-3 py-2">
+                                <option value="popular">По популярности</option>
+                                <option value="price-asc">По цене (сначала дешевые)</option>
+                                <option value="price-desc">По цене (сначала дорогие)</option>
+                                <option value="name">По названию</option>
+                            </select>
+                        </div>
+                        <div class="hidden md:flex items-center space-x-2">
+                            <button id="gridView" class="p-2 rounded border bg-blue-100 text-blue-600">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button id="listView" class="p-2 rounded border text-gray-500 hover:bg-gray-100">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Сетка товаров -->
+                <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Товар 1 -->
+                    <div class="product-card bg-white rounded-lg shadow-md overflow-hidden fade-in" data-category="copier" data-brand="canon" data-color="mono" data-price="45000">
+                        <div class="relative">
+                            <img src="img/ЦИКЛОРАМА.jpg" 
+                                 alt="циклорама" class="w-full h-48 object-cover">
+                            <span class="absolute top-2 right-2 bg-blue-600 text-white text-xs px-2 py-1 rounded">Популярно</span>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-semibold">Циклорама</h3>
+                               
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Циклорама-подойдет для всего:хочешь снять товар или придумать креативную историю-здесь все получится.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-blue-600">1600/ч</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition flex items-center">
+                                    <i class="fas fa-shopping-cart mr-2"></i>
+                                      Забронировать
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Товар 2 -->
+                    <div class="product-card bg-white rounded-lg shadow-md overflow-hidden fade-in" data-category="mfu" data-brand="xerox" data-color="color" data-price="67000">
+                        <div class="relative">
+                            <img src="img/ЧЕРНЫЙ ЗАЛ.jpg" 
+                                 alt="черный зал" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-semibold">Черный зал</h3>
+                                
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Идеально подходит для свадебных и постановочных сьемок,где важны эмоции,свет и тени.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-blue-600">1500/ч</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition flex items-center">
+                                    <i class="fas fa-shopping-cart mr-2"></i>
+                                    Забронировать
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Товар 3 -->
+                    <div class="product-card bg-white rounded-lg shadow-md overflow-hidden fade-in" data-category="copier" data-brand="ricoh" data-color="mono" data-price="52000">
+                        <div class="relative">
+                            <img src="img/ИНТРЬЕРНЫЙ.jpg" 
+                                 alt="итерьерный зал" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-semibold">Интерьерный зал</h3>
+                              
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Элегантные люстры и разнообразные фотозоны создают атомосферу росткоши и стиля.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-blue-600">1900/ч</span>
+                                <button class="bg-gray-400 text-white px-4 py-2 rounded cursor-not-allowed flex items-center" disabled>
+                                    <i class="fas fa-clock mr-2"></i>
+                                    Забронировать
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Товар 4 -->
+                    <div class="product-card bg-white rounded-lg shadow-md overflow-hidden fade-in" data-category="printer" data-brand="hp" data-color="color" data-price="23000">
+                        <div class="relative">
+                            <img src="img/РОЗОВЫЙ ШИК.jpg" 
+                                 alt="зал розовый шик" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-semibold">Розовый шик </h3>
+                                
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Погрузитесь в атмосферу нежности и изысканности в нашем зале "Розовый шик" — пространстве, где каждый уголок дышит утонченной красотой и элегантностью.  </p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-blue-600">1700/ч</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition flex items-center">
+                                    <i class="fas fa-shopping-cart mr-2"></i>
+                                   Забронировать
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Товар 5 -->
+                    <div class="product-card bg-white rounded-lg shadow-md overflow-hidden fade-in" data-category="scanner" data-brand="canon" data-color="color" data-price="18500">
+                        <div class="relative">
+                            <img src="img/ЗАЛ КИНО.jpg" 
+                                 alt="зал кино" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-semibold">Зал-"кино"</h3>
+                               
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">Фотозал с видеопроектором приглашает вас погрузиться в мир ярких эмоций и незабываемых впечатлений </p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-blue-600">2100/ч</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition flex items-center">
+                                    <i class="fas fa-shopping-cart mr-2"></i>
+                                    Забронировать
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Товар 6 -->
+                    <div class="product-card bg-white rounded-lg shadow-md overflow-hidden fade-in" data-category="mfu" data-brand="kyocera" data-color="mono" data-price="38500">
+                        <div class="relative">
+                            <img src="img/МЕТАЛИК.jpg" 
+                                 alt="металик" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-semibold">"Металик" зал</h3>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-4">«Металик» — пространство, наполненное энергией металла и блеском стальных поверхностей. </p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-blue-600">1600/ч</span>
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition flex items-center">
+                                    <i class="fas fa-shopping-cart mr-2"></i>
+                                    Забронировать
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Пагинация -->
+                <div class="flex justify-center mt-12">
+                    <nav class="flex items-center space-x-2">
+                        <button class="px-3 py-2 rounded border text-gray-500 hover:bg-gray-100">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="px-3 py-2 rounded border bg-blue-600 text-white">1</button>
+                        <button class="px-3 py-2 rounded border text-gray-700 hover:bg-gray-100">2</button>
+                        <button class="px-3 py-2 rounded border text-gray-700 hover:bg-gray-100">3</button>
+                        <button class="px-3 py-2 rounded border text-gray-500 hover:bg-gray-100">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0 text-center md:text-left">
+                    <h2 class="text-xl md:text-2xl font-bold">Sorry,mom studio</h2>
+                </div>
+                <div class="flex flex-wrap justify-center space-x-4 md:space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition text-sm md:text-base">Политика конфиденциальности</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition text-sm md:text-base">Условия использования</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2025 Sorry mom,studio. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Переключение вида каталога
+        document.getElementById('gridView').addEventListener('click', function() {
+            document.getElementById('productsGrid').classList.remove('grid-cols-1');
+            document.getElementById('productsGrid').classList.add('grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-3');
+            document.getElementById('gridView').classList.add('bg-blue-100', 'text-blue-600');
+            document.getElementById('listView').classList.remove('bg-blue-100', 'text-blue-600');
+            document.getElementById('listView').classList.add('text-gray-500');
+        });
+
+        document.getElementById('listView').addEventListener('click', function() {
+            document.getElementById('productsGrid').classList.remove('grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-3');
+            document.getElementById('productsGrid').classList.add('grid-cols-1');
+            document.getElementById('listView').classList.add('bg-blue-100', 'text-blue-600');
+            document.getElementById('gridView').classList.remove('bg-blue-100', 'text-blue-600');
+            document.getElementById('gridView').classList.add('text-gray-500');
+        });
+
+        // Сброс фильтров
+        document.getElementById('clearFilters').addEventListener('click', function() {
+            // Сброс чекбоксов
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Сброс ценового диапазона
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('priceRange').value = 50000;
+            
+            // Показать все товары
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.display = 'block';
+            });
+            
+            // Обновить счетчик товаров
+            document.getElementById('productsCount').textContent = document.querySelectorAll('.product-card').length;
+        });
+
+        // Применение фильтров
+        document.getElementById('applyFilters').addEventListener('click', function() {
+            // Получить выбранные категории
+            const selectedCategories = Array.from(document.querySelectorAll('.category-filter:checked'))
+                .map(checkbox => checkbox.value);
+            
+            // Получить выбранные бренды
+            const selectedBrands = Array.from(document.querySelectorAll('.brand-filter:checked'))
+                .map(checkbox => checkbox.value);
+            
+            // Получить выбранные цвета
+            const selectedColors = Array.from(document.querySelectorAll('.color-filter:checked'))
+                .map(checkbox => checkbox.value);
+            
+            // Получить ценовой диапазон
+            const minPrice = document.getElementById('minPrice').value || 0;
+            const maxPrice = document.getElementById('maxPrice').value || 100000;
+            
+            // Фильтрация товаров
+            const products = document.querySelectorAll('.product-card');
+            let visibleCount = 0;
+            
+            products.forEach(product => {
+                const category = product.dataset.category;
+                const brand = product.dataset.brand;
+                const color = product.dataset.color;
+                const price = parseInt(product.dataset.price);
+                
+                const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(category);
+                const brandMatch = selectedBrands.length === 0 || selectedBrands.includes(brand);
+                const colorMatch = selectedColors.length === 0 || selectedColors.includes(color);
+                const priceMatch = price >= minPrice && price <= maxPrice;
+                
+                if (categoryMatch && brandMatch && colorMatch && priceMatch) {
+                    product.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+            
+            // Обновить счетчик товаров
+            document.getElementById('productsCount').textContent = visibleCount;
+        });
+
+        // Анимация появления элементов при скролле
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        // Вызываем сразу при загрузке страницы для элементов, которые уже в области видимости
+        fadeInOnScroll();
+    </script>
+</body>
+</html>

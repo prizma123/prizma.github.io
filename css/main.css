@@ -1,0 +1,151 @@
+/* ОПТИМИЗИРОВАННЫЙ CSS - ГРАДИЕНТНАЯ ТЕМА С ЧЕРНЫМ ТЕКСТОМ */
+
+/* Основные цветовые переменные */
+:root {
+  --primary-gradient: linear-gradient(135deg, #d78dbc 0%, #afb5be 100%);
+  --hover-gradient: linear-gradient(135deg, #c57aae 0%, #9da5b5 100%);
+  --primary-color: #b57ca6;
+  --light-bg: #f0e4ec;
+}
+
+/* 1. УНИВЕРСАЛЬНЫЙ ЧЕРНЫЙ ТЕКСТ */
+body,
+p,
+h1, h2, h3, h4, h5, h6,
+span,
+div:not(.gradient-bg):not(.bg-blue-600),
+section:not(.gradient-bg):not(.bg-blue-600),
+li,
+td,
+th,
+label,
+.product-card,
+.filter-section,
+.text-gray-600,
+.text-gray-700,
+.text-gray-800 {
+    color: #000000 !important;
+}
+
+/* Исключения для цветного текста */
+.text-white,
+.gradient-bg .text-white,
+.bg-blue-600 .text-white,
+button.text-white {
+    color: #ffffff !important;
+}
+
+.text-blue-600,
+.text-indigo-600,
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.text-blue-100 {
+    color: var(--light-bg) !important;
+}
+
+/* 2. ГРАДИЕНТНЫЕ ФОНЫ */
+.bg-blue-500,
+.bg-blue-600,
+.bg-indigo-500,
+.bg-indigo-600,
+.gradient-bg,
+section.bg-blue-600,
+section.bg-indigo-500 {
+    background: var(--primary-gradient) !important;
+}
+
+.bg-blue-700,
+.bg-indigo-700,
+.hover\:bg-blue-700:hover,
+.hover\:bg-indigo-700:hover {
+    background: var(--hover-gradient) !important;
+}
+
+/* 3. СВЕТЛЫЕ ФОНЫ */
+.bg-blue-100,
+.bg-blue-50 {
+    background-color: var(--light-bg) !important;
+}
+
+/* 4. КНОПКИ */
+.bg-blue-600.text-white,
+button.bg-blue-600,
+a.bg-blue-600 {
+    background: var(--primary-gradient) !important;
+    transition: all 0.3s ease;
+}
+
+.bg-blue-600.text-white:hover,
+button.bg-blue-600:hover,
+a.bg-blue-600:hover {
+    background: var(--hover-gradient) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(183, 124, 166, 0.3);
+}
+
+/* 5. ГРАНИЦЫ */
+.border-blue-600 {
+    border-color: var(--primary-color) !important;
+}
+
+/* 6. ФОРМЫ И ИНПУТЫ */
+.focus\:ring-blue-500:focus {
+    --tw-ring-color: #d78dbc !important;
+}
+
+.input-error {
+    border-color: #ef4444 !important;
+}
+
+/* 7. УТИЛИТАРНЫЕ СТИЛИ */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(183, 124, 166, 0.1);
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background-color: #f9fafb;
+    padding: 1rem;
+}
+
+/* 8. ШРИФТЫ */
+body {
+    font-family: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
+}
+
+/* 9. МЕДИА-ЗАПРОСЫ */
+@media (max-width: 768px) {
+    .bg-blue-600, .bg-indigo-500 {
+        background: var(--primary-gradient) !important;
+    }
+}
+
+/* 10. ПЕРЕОПРЕДЕЛЕНИЕ ВСЕХ СИНИХ КЛАССОВ (минимальное) */
+[class*="bg-blue-"]:not(.bg-blue-100):not(.bg-blue-50) {
+    background: var(--primary-gradient) !important;
+}
+
+/* Простой вариант: только градиентный фон */
+footer.bg-gray-800 {
+    background: var(--primary-gradient) !important;
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас -Sorry,mom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Шапка -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Логотип -->
+                <div class="flex items-center">
+                    <h1 class="text-xl md:text-2xl font-bold text-blue-600">Sorry,mom studio</h1>
+                </div>
+
+                <!-- Бургер меню для мобильных -->
+                <div class="md:hidden">
+                    <button id="menuBtn" class="text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Навигация для десктопа -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Главная</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition">О нас</a>
+                    <a href="catalog.html" class="text-gray-700 hover:text-blue-600 transition">Каталог</a>
+                    <a href="location.html" class="text-gray-700 hover:text-blue-600 transition">Где нас найти?</a>
+                </nav>
+
+                <!-- Кнопки авторизации для десктопа -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="login.html" class="text-gray-700 hover:text-blue-600 transition">Вход</a>
+                    <a href="register.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Регистрация</a>
+                </div>
+            </div>
+
+            <!-- Мобильное меню -->
+            <div id="mobileMenu" class="hidden md:hidden py-4 border-t">
+                <nav class="flex flex-col space-y-4">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition py-2">Главная</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition py-2">О нас</a>
+                    <a href="catalog.html" class="text-gray-700 hover:text-blue-600 transition py-2">Каталог</a>
+                    <a href="location.html" class="text-gray-700 hover:text-blue-600 transition py-2">Где нас найти?</a>
+                    <div class="flex space-x-4 pt-4">
+                        <a href="login.html" class="flex-1 text-gray-700 border border-gray-300 py-2 text-center rounded-lg hover:border-blue-600 transition">Вход</a>
+                        <a href="register.html" class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition text-center">Регистрация</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Хлебные крошки -->
+    <div class="container mx-auto px-4 py-4">
+        <nav class="flex" aria-label="Breadcrumb">
+            <ol class="flex items-center space-x-2 text-sm">
+                <li><a href="index.html" class="text-gray-500 hover:text-blue-600">Главная</a></li>
+                <li class="flex items-center">
+                    <span class="text-gray-400 mx-2">/</span>
+                    <span class="text-gray-700">О нас</span>
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Заголовок страницы -->
+    <section class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">О студии Sorry,mom studio</h1>
+            <p class="text-xl max-w-2xl mx-auto">Sorry,mom studio-cовременное фотопространство для ваших амбициозных проектов.</p>
+        </div>
+    </section>
+
+    <!-- О компании -->
+    <section class="py-12 md:py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center fade-in">
+                <div class="w-full md:w-1/2">
+                    <img src="img/о нас.jpg" 
+                         alt="история" class="rounded-lg shadow-md w-full h-64 md:h-80 object-cover">
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-6">Наша история</h2>
+                    <p class="text-gray-700 mb-4">
+                        Студия Sorry,mom studio была основана в 2016 году с целью создания вдохновляющего пространства для фотографов и реализации любых творческих идей.
+                    </p>
+                    <p class="text-gray-700 mb-4">
+                        Начиная с одного уютного зала, где каждый кадр был наполнен энтузиазмом команды из трех человек, мы быстро завоевали доверие творческого сообщества.
+                     Сегодня Sorry,mom studio— это востребованная платформа, где ежедневно воплощаются самые смелые визуальные истории и создаются тысячи незабываемых снимков.
+                    </p>
+                    <p class="text-gray-700">
+                       Сегодня мы гордимся тем, что предоставляем нашим клиентам не просто аренду студии, а полноценный ресурс с современным оборудованием,
+                        разнообразными локациями и атмосферой, способствующей рождению по-настоящему выдающихся кадров.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Наши ценности -->
+    <section class="py-12 md:py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">Наши ценности</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center fade-in">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Безупречное Качество</h3>
+                    <p class="text-gray-700">Гарантируем профессионализм и совершенство в каждом кадре.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center fade-in">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-handshake text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Индивидуальное Искусство</h3>
+                    <p class="text-gray-700">Раскрываем вашу уникальность через творческий и персонализированный подход.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md text-center fade-in">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lightbulb text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Эмоции и Воспоминания</h3>
+                    <p class="text-gray-700">Сохраняем живые чувства, создавая ценные и долговечные воспоминания.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Наша команда -->
+    <section class="py-12 md:py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">Наша команда</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center fade-in">
+                    <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 overflow-hidden">
+                        <img src="img/проф4.jpg" 
+                             alt="Артем Соколов" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold">Артем Соколов</h3>
+                    <p class="text-blue-600 mb-2">Ведущий Фотограф, Мастер Света и Композиции</p>
+                    <p class="text-gray-700 text-sm">Артем — душа нашей студии с более чем десятилетним опытом за плечами</p>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 overflow-hidden">
+                        <img src="img/проф1.jpg" 
+                             alt="Елена Морозова" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold">Елена Морозова</h3>
+                    <p class="text-blue-600 mb-2">Мастер Ретуши и Постобработки</p>
+                    <p class="text-gray-700 text-sm">Елена — наша "невидимая рука", которая доводит каждый кадр до совершенства.</p>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 overflow-hidden">
+                        <img src="img/проф3.jpg" 
+                             alt="Мария Калинина" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold">Мария Калинина</h3>
+                    <p class="text-blue-600 mb-2">Администратор Студии и Менеджер по Клиентам</p>
+                    <p class="text-gray-700 text-sm"> Мария — первое лицо нашей студии и наш надежный компас. Ее улыбка и приветливость создают комфортную атмосферу с самого первого звонка или визита.</p>
+                </div>
+                <div class="text-center fade-in">
+                    <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 overflow-hidden">
+                        <img src="img/проф2.jpg" 
+                             alt="Ирина Ковалева" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold">Ирина Ковалева</h3>
+                    <p class="text-blue-600 mb-2">Ассистент Фотографа и Стилист</p>
+                    <p class="text-gray-700 text-sm"> Ирина — правая рука Артема и наша искорка креатива. Она молода, полна энергии и обладает острым чувством стиля.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества работы с нами -->
+    <section class="py-12 md:py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">Почему выбирают нас</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-truck text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Создаем неповторимые визуальные истории, а не просто фотографии</h3>
+                            <p class="text-gray-700">Мы не просто делаем снимки, а глубоко погружаемся в вашу историю или задачу.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-tools text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Искренние эмоции и легкость на каждой съемке</h3>
+                            <p class="text-gray-700">Мы знаем, как важно чувствовать себя комфортно перед камерой.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-graduation-cap text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Безупречная детализация и художественная обработка, которая сохраняет естественность</h3>
+                            <p class="text-gray-700">Мы уделяем внимание каждой мелочи.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-hand-holding-usd text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Команда профессионалов, работающая в едином стиле</h3>
+                            <p class="text-gray-700">Наш успех — это результат слаженной работы четырех экспертов, каждый из которых является мастером в своей области.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Статистика -->
+    <section class="py-12 md:py-16 bg-blue-600 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-12">Sorry,mom studio в цифрах</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in">
+                    <div class="text-3xl md:text-5xl font-bold mb-2">8+</div>
+                    <p class="text-blue-100">лет успешной работы на рынке профессиональной фотографии</p>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-5xl font-bold mb-2">1500+</div>
+                    <p class="text-blue-100">успешно реализованных проектов и довольных клиентов.</p>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-5xl font-bold mb-2">50+</div>
+                    <p class="text-blue-100">единиц профессионального светового, съемочного и вспомогательного оборудования.</p>
+                </div>
+                <div class="fade-in">
+                    <div class="text-3xl md:text-5xl font-bold mb-2">95%</div>
+                    <p class="text-blue-100">клиентов возвращаются к нам повторно или рекомендуют друзьям.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0 text-center md:text-left">
+                    <h2 class="text-xl md:text-2xl font-bold">Sorry,mom studio</h2>
+                    <p class="text-gray-400 text-sm md:text-base">Качественное копировальное оборудование</p>
+                </div>
+                <div class="flex flex-wrap justify-center space-x-4 md:space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition text-sm md:text-base">Политика конфиденциальности</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition text-sm md:text-base">Условия использования</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2025 Sorry,mom studio. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Анимация появления элементов при скролле
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        // Вызываем сразу при загрузке страницы для элементов, которые уже в области видимости
+        fadeInOnScroll();
+    </script>
+</body>
+</html>
